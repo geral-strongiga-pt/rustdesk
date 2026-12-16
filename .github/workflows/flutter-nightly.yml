@@ -1,4 +1,4 @@
-name: Flutter Nightly Build
+name: Strongiga Build
 
 # Strongiga: só compilação manual (sem agendamento noturno).
 on:
@@ -14,4 +14,4 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: "nightly"
+      upload-tag: "suporte"
