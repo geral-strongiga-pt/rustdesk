@@ -2516,6 +2516,12 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // Strongiga: configuração da marca embutida e assinada (res/strongiga-custom.txt).
+    const STRONGIGA: &str = include_str!("../res/strongiga-custom.txt");
+    if !STRONGIGA.trim().is_empty() {
+        read_custom_client(STRONGIGA.trim());
+        return;
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2618,7 +2624,7 @@ pub fn read_custom_client(config: &str) {
         log::error!("Failed to decode custom client config");
         return;
     };
-    const KEY: &str = "5Qbwsde3unUcJBtrx9ZkvUmwFNoExHzpryHuPUdqlWM=";
+    const KEY: &str = "jAb+gLs4oDpwr2dJejw1oVgIAiQQcMQZiKtIUmrdnII=";
     let Some(pk) = get_rs_pk(KEY) else {
         log::error!("Failed to parse public key of custom client");
         return;
