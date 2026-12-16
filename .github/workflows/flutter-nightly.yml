@@ -1,10 +1,12 @@
 name: Flutter Nightly Build
 
+# Strongiga: só compilação manual (sem agendamento noturno).
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
   workflow_dispatch:
+
+# Strongiga: só este workflow pode publicar a release "nightly" no fork.
+permissions:
+  contents: write
 
 jobs:
   run-flutter-nightly-build:
