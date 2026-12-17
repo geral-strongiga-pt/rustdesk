@@ -57,7 +57,7 @@ env:
   FLUTTER_ELINUX_VERSION: "3.16.9"
   TAG_NAME: "${{ inputs.upload-tag }}"
   # Strongiga: nome do executável Windows publicado na release
-  STRONGIGA_EXE: "StrongDesk"
+  STRONGIGA_EXE: "StrongDeskTeste"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:

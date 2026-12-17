@@ -92,7 +92,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
-            Text('StrongDesk',
+            Text('StrongDesk Teste',
                 style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
