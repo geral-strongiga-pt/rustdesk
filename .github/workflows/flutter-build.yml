@@ -57,7 +57,7 @@ env:
   FLUTTER_ELINUX_VERSION: "3.16.9"
   TAG_NAME: "${{ inputs.upload-tag }}"
   # Strongiga: nome do executável Windows publicado na release
-  STRONGIGA_EXE: "StronGiga-Tecnico"
+  STRONGIGA_EXE: "StrongDesk"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:
@@ -645,7 +645,7 @@ jobs:
           files: |
             ./SignOutput/rustdesk-*.msi
             ./SignOutput/rustdesk-*.exe
-            ./SignOutput/StronGiga-*.exe
+            ./SignOutput/${{ env.STRONGIGA_EXE }}.exe
 
   # The fallback for the flutter version, we use Sciter for 32bit Windows.
   build-for-windows-sciter:
