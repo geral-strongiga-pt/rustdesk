@@ -85,9 +85,26 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           alignment: Alignment.center,
           child: loadPowered(context),
         ),
-      Align(
-        alignment: Alignment.center,
-        child: loadLogo(),
+      // StrongDesk: logotipo escrito no lugar da imagem.
+      Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.fromLTRB(20, 18, 11, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text('StrongDesk',
+                style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF00D632))),
+            SizedBox(height: 2),
+            Text('TÉCNICO · STRONGIGA',
+                style: TextStyle(
+                    fontSize: 10,
+                    letterSpacing: 1.5,
+                    color: Color(0xFF8A9A93))),
+          ],
+        ),
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
