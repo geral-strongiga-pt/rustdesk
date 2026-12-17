@@ -531,7 +531,10 @@ jobs:
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          # StronGiga: o instalador espera <app-name>.exe; empacota já com esse nome
+          mv ../../rustdesk/rustdesk.exe "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe"
+          python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe"
+          mv "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe" ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
