@@ -2665,7 +2665,7 @@ class _AboutState extends State<_About> {
               InkWell(
                   onTap: () {
                     launchUrlString(
-                        'https://github.com/geral-strongiga-pt/rustdesk');
+                        'https://github.com/geral-strongiga-pt/strongdesk');
                   },
                   child: Text(
                     'Código-fonte (AGPL-3.0)',
