@@ -646,8 +646,9 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  // StrongDesk: verdes da marca no lugar do rosa.
+                  Color(0xFF0B7A33),
+                  Color(0xFF0F5C2A),
                 ],
               )),
               padding: EdgeInsets.all(20),
