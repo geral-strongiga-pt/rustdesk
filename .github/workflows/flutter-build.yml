@@ -1841,6 +1841,21 @@ jobs:
           files: |
             signed-apk/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.apk
 
+      # Strongiga: cópia do APK arm64 com nome fixo, para o link strongdesk.sgweb.pt/android não mudar com a versão
+      - name: Strongiga - APK arm64 como StrongDesk.apk
+        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
+        shell: bash
+        run: cp "signed-apk/rustdesk-${{ env.VERSION }}-aarch64.apk" signed-apk/StrongDesk.apk
+
+      - name: Strongiga - publicar StrongDesk.apk
+        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
+        uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
+        with:
+          prerelease: true
+          tag_name: ${{ env.TAG_NAME }}
+          files: |
+            signed-apk/StrongDesk.apk
+
   build-rustdesk-android-universal:
     needs: [build-rustdesk-android]
     name: build rustdesk android universal apk
