@@ -467,6 +467,15 @@ jobs:
           pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
 
+      # Strongiga: assina os binários com o certificado próprio (se os segredos existirem)
+      - name: Strongiga - assinar ficheiros da aplicação
+        if: env.UPLOAD_ARTIFACT == 'true'
+        shell: powershell
+        env:
+          SG_CERT_B64: ${{ secrets.WINDOWS_SIGN_CERT }}
+          SG_CERT_PASS: ${{ secrets.WINDOWS_SIGN_PASSWORD }}
+        run: ./res/strongiga-sign.ps1 -Path ./rustdesk
+
       - name: Verify Windows Flutter version
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true'
         shell: powershell
@@ -618,6 +627,14 @@ jobs:
           name: windows-flutter-${{ matrix.job.arch }}-msi
           path: ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi
           if-no-files-found: error
+
+      - name: Strongiga - assinar executável e msi
+        if: env.UPLOAD_ARTIFACT == 'true'
+        shell: powershell
+        env:
+          SG_CERT_B64: ${{ secrets.WINDOWS_SIGN_CERT }}
+          SG_CERT_PASS: ${{ secrets.WINDOWS_SIGN_PASSWORD }}
+        run: ./res/strongiga-sign.ps1 -Path ./SignOutput
 
       # Strongiga: copia com nome fixo (sem versão) para o link de download.
       - name: Strongiga exe name
