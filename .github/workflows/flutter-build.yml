@@ -1842,13 +1842,18 @@ jobs:
             signed-apk/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.apk
 
       # Strongiga: cópia do APK arm64 com nome fixo, para o link strongdesk.sgweb.pt/android não mudar com a versão
+      # Com o segredo ANDROID_SIGNING_KEY usa o APK assinado com a chave da StronGiga; sem ele, o da chave temporária.
       - name: Strongiga - APK arm64 como StrongDesk.apk
-        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
+        if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
         shell: bash
-        run: cp "signed-apk/rustdesk-${{ env.VERSION }}-aarch64.apk" signed-apk/StrongDesk.apk
+        run: |
+          ORIGEM="${{ steps.sign-rustdesk.outputs.signedReleaseFile }}"
+          [ -n "$ORIGEM" ] || ORIGEM="signed-apk/rustdesk-${{ env.VERSION }}-aarch64.apk"
+          echo "StrongDesk.apk a partir de $ORIGEM"
+          cp "$ORIGEM" signed-apk/StrongDesk.apk
 
       - name: Strongiga - publicar StrongDesk.apk
-        if: env.ANDROID_SIGNING_KEY == null && env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
+        if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         with:
           prerelease: true
