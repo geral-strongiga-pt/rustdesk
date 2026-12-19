@@ -59,7 +59,7 @@ env:
   # Strongiga: nome do executável Windows publicado na release
   STRONGIGA_EXE: "StrongDesk-QS"
   # Strongiga: nome da app (app-name da configuração); o instalador procura <app-name>.exe
-  STRONGIGA_APP: "StrongDesk QS"
+  STRONGIGA_APP: "StrongDesk-QS"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:
