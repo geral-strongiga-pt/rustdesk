@@ -145,7 +145,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Failed to make direct connection to remote desktop", "Falha ao fazer ligação directa ao ambiente de trabalho remoto"),
         ("Set Password", "Definir palavra-passe"),
         ("OS Password", "Palavra-Passe do SO"),
-        ("install_tip", "Sem instalação, o RustDesk não funciona corretamente nos ecrãs de administrador (UAC). Clique no botão abaixo para o instalar neste computador."),
+        ("install_tip", "Para acesso sem supervisão e para funcionar nos ecrãs de administrador (UAC), instale o StrongDesk QS neste computador."),
         ("Click to upgrade", "Clique para atualizar"),
         ("Configure", "Configurar"),
         ("config_acc", "Para controlar o seu Ambiente de Trabalho remotamente, é preciso conceder ao RustDesk permissões de \"Acessibilidade\"."),

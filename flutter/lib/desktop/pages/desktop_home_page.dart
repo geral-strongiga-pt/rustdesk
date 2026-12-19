@@ -374,10 +374,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                           ),
                           onHover: (value) => refreshHover.value = value,
                         ).marginOnly(right: 8, top: 4),
-                      if (!bind.isDisableSettings())
+                      // StrongDesk QS: com as definições bloqueadas, o lápis abre
+                      // diretamente a palavra-passe permanente (acesso sem supervisão).
+                      if (!bind.isDisableSettings() || bind.isIncomingOnly())
                         InkWell(
                           child: Tooltip(
-                            message: translate('Change Password'),
+                            message: bind.isDisableSettings()
+                                ? translate('Set permanent password')
+                                : translate('Change Password'),
                             child: Obx(
                               () => Icon(
                                 Icons.edit,
@@ -388,8 +392,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               ).marginOnly(right: 8, top: 4),
                             ),
                           ),
-                          onTap: () => DesktopSettingPage.switch2page(
-                              SettingsTabKey.safety),
+                          onTap: () => bind.isDisableSettings()
+                              ? setPasswordDialog()
+                              : DesktopSettingPage.switch2page(
+                                  SettingsTabKey.safety),
                           onHover: (value) => editHover.value = value,
                         ),
                     ],
@@ -616,8 +622,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       String? link,
       bool? closeButton,
       String? closeOption}) {
+    // StrongDesk QS: mesmo com os avisos escondidos, mantém o "Instalar"
+    // (necessário para o acesso sem supervisão).
     if (bind.mainGetBuildinOption(key: kOptionHideHelpCards) == 'Y' &&
-        content != 'install_daemon_tip') {
+        content != 'install_daemon_tip' &&
+        content != 'install_tip') {
       return const SizedBox();
     }
     void closeCard() async {
