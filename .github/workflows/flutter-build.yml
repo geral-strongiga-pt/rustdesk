@@ -57,7 +57,9 @@ env:
   FLUTTER_ELINUX_VERSION: "3.16.9"
   TAG_NAME: "${{ inputs.upload-tag }}"
   # Strongiga: nome do executável Windows publicado na release
-  STRONGIGA_EXE: "StrongDesk"
+  STRONGIGA_EXE: "StrongDesk-QS"
+  # Strongiga: nome da app (app-name da configuração); o instalador procura <app-name>.exe
+  STRONGIGA_APP: "StrongDesk QS"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:
@@ -527,9 +529,9 @@ jobs:
           pushd ./libs/portable
           pip3 install -r requirements.txt
           # StronGiga: o instalador espera <app-name>.exe; empacota já com esse nome
-          mv ../../rustdesk/rustdesk.exe "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe"
-          python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe"
-          mv "../../rustdesk/${{ env.STRONGIGA_EXE }}.exe" ../../rustdesk/rustdesk.exe
+          mv ../../rustdesk/rustdesk.exe "../../rustdesk/${{ env.STRONGIGA_APP }}.exe"
+          python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/${{ env.STRONGIGA_APP }}.exe"
+          mv "../../rustdesk/${{ env.STRONGIGA_APP }}.exe" ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
@@ -1860,23 +1862,23 @@ jobs:
 
       # Strongiga: cópia do APK arm64 com nome fixo, para o link strongdesk.sgweb.pt/android não mudar com a versão
       # Com o segredo ANDROID_SIGNING_KEY usa o APK assinado com a chave da StronGiga; sem ele, o da chave temporária.
-      - name: Strongiga - APK arm64 como StrongDesk.apk
+      - name: Strongiga - APK arm64 com nome fixo
         if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
         shell: bash
         run: |
           ORIGEM="${{ steps.sign-rustdesk.outputs.signedReleaseFile }}"
           [ -n "$ORIGEM" ] || ORIGEM="signed-apk/rustdesk-${{ env.VERSION }}-aarch64.apk"
           echo "StrongDesk.apk a partir de $ORIGEM"
-          cp "$ORIGEM" signed-apk/StrongDesk.apk
+          cp "$ORIGEM" signed-apk/${{ env.STRONGIGA_EXE }}.apk
 
-      - name: Strongiga - publicar StrongDesk.apk
+      - name: Strongiga - publicar APK com nome fixo
         if: env.UPLOAD_ARTIFACT == 'true' && matrix.job.arch == 'aarch64'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         with:
           prerelease: true
           tag_name: ${{ env.TAG_NAME }}
           files: |
-            signed-apk/StrongDesk.apk
+            signed-apk/${{ env.STRONGIGA_EXE }}.apk
 
   build-rustdesk-android-universal:
     needs: [build-rustdesk-android]

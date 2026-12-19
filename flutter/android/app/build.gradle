@@ -100,7 +100,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         // StrongDesk: identificador próprio (permite coexistir com o RustDesk oficial); o namespace do código mantém-se
-        applicationId "pt.strongiga.strongdesk"
+        applicationId "pt.strongiga.strongdesk.qs"
         minSdkVersion 22
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
