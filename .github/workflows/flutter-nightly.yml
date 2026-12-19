@@ -3,6 +3,11 @@ name: Strongiga Build
 # Strongiga: só compilação manual (sem agendamento noturno).
 on:
   workflow_dispatch:
+    inputs:
+      rapido:
+        description: "Rápido: só Windows e Android"
+        type: boolean
+        default: true
 
 # Strongiga: só este workflow pode publicar a release "nightly" no fork.
 permissions:
@@ -15,3 +20,4 @@ jobs:
     with:
       upload-artifact: true
       upload-tag: "tecnico"
+      rapido: ${{ inputs.rapido }}
