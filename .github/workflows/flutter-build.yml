@@ -166,7 +166,7 @@ jobs:
     needs: [validate-update-metadata-keys]
     uses: ./.github/workflows/bridge.yml
     with:
-      use-cache: ${{ !inputs.upload-artifact }}
+      use-cache: ${{ !inputs.upload-artifact || inputs.rapido }}
 
   build-RustDeskTempTopMostWindow:
     needs: [validate-update-metadata-keys]
@@ -206,7 +206,7 @@ jobs:
             }
     steps:
       - name: Export GitHub Actions cache environment variables
-        if: ${{ !inputs.upload-artifact }}
+        if: ${{ !inputs.upload-artifact || inputs.rapido }}
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
         with:
           script: |
@@ -332,16 +332,24 @@ jobs:
           targets: ${{ matrix.job.target }}
           components: "rustfmt"
 
+      # Strongiga: cache do Rust (target/ e ~/.cargo) no modo rápido, só Windows x64 e Android arm64 (limite de 10 GB)
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        name: strongiga-rust-cache
+        if: ${{ inputs.rapido && (matrix.job.target == 'x86_64-pc-windows-msvc' || matrix.job.target == 'aarch64-linux-android') }}
+        with:
+          prefix-key: strongiga-rust-${{ matrix.job.target }}
+          cache-on-failure: true
+
       - name: Setup vcpkg with Github Actions binary cache
         uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11
         with:
           vcpkgDirectory: C:\vcpkg
           vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
-          doNotCache: ${{ inputs.upload-artifact }}
+          doNotCache: ${{ inputs.upload-artifact && !inputs.rapido }}
 
       - name: Restore vcpkg binary cache
         id: vcpkg-cache
-        if: ${{ !inputs.upload-artifact }}
+        if: ${{ !inputs.upload-artifact || inputs.rapido }}
         uses: ./.github/actions/vcpkg-cache-restore
         with:
           name: ${{ matrix.job.target }}
@@ -368,7 +376,7 @@ jobs:
         shell: bash
 
       - name: Save vcpkg binary cache
-        if: ${{ !inputs.upload-artifact && github.ref == 'refs/heads/master' }}
+        if: ${{ (!inputs.upload-artifact && github.ref == 'refs/heads/master') || inputs.rapido }}
         uses: ./.github/actions/vcpkg-cache-save
         with:
           name: ${{ matrix.job.target }}
@@ -1585,7 +1593,7 @@ jobs:
           swap-storage: false
 
       - name: Export GitHub Actions cache environment variables
-        if: ${{ !inputs.upload-artifact }}
+        if: ${{ !inputs.upload-artifact || inputs.rapido }}
         uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6
         with:
           script: |
@@ -1674,11 +1682,11 @@ jobs:
         with:
           vcpkgDirectory: /opt/artifacts/vcpkg
           vcpkgGitCommitId: ${{ env.VCPKG_COMMIT_ID }}
-          doNotCache: ${{ inputs.upload-artifact }}
+          doNotCache: ${{ inputs.upload-artifact && !inputs.rapido }}
 
       - name: Restore vcpkg binary cache
         id: vcpkg-cache
-        if: ${{ !inputs.upload-artifact }}
+        if: ${{ !inputs.upload-artifact || inputs.rapido }}
         uses: ./.github/actions/vcpkg-cache-restore
         with:
           name: ${{ matrix.job.target }}
@@ -1714,7 +1722,7 @@ jobs:
         shell: bash
 
       - name: Save vcpkg binary cache
-        if: ${{ !inputs.upload-artifact && github.ref == 'refs/heads/master' }}
+        if: ${{ (!inputs.upload-artifact && github.ref == 'refs/heads/master') || inputs.rapido }}
         uses: ./.github/actions/vcpkg-cache-save
         with:
           name: ${{ matrix.job.target }}
@@ -1730,6 +1738,14 @@ jobs:
         with:
           toolchain: ${{ env.RUST_VERSION }}
           components: "rustfmt"
+
+      # Strongiga: cache do Rust (target/ e ~/.cargo) no modo rápido, só Windows x64 e Android arm64 (limite de 10 GB)
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        name: strongiga-rust-cache
+        if: ${{ inputs.rapido && (matrix.job.target == 'x86_64-pc-windows-msvc' || matrix.job.target == 'aarch64-linux-android') }}
+        with:
+          prefix-key: strongiga-rust-${{ matrix.job.target }}
+          cache-on-failure: true
 
       - name: Build rustdesk lib
         env:
